@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptex AI Security Dashboard</title>
+  <style>
+    :root {
+      --bg: #06080f;
+      --panel: rgba(12, 18, 34, 0.78);
+      --panel-2: rgba(20, 28, 52, 0.72);
+      --text: #eaf2ff;
+      --muted: #93a3c9;
+      --accent: #44e4ff;
+      --accent-2: #7a5cff;
+      --danger: #ff4d79;
+      --warn: #ffb84d;
+      --ok: #2af5be;
+      --border: rgba(114, 147, 255, 0.28);
+      --grid-line: rgba(91, 129, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(122, 92, 255, 0.22) 0%, transparent 32%),
+        radial-gradient(circle at 88% 5%, rgba(68, 228, 255, 0.2) 0%, transparent 28%),
+        linear-gradient(180deg, #070b17 0%, #05070d 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: -1;
+      animation: gridDrift 12s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { transform: translateY(0); }
+      to { transform: translateY(42px); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.35rem, 1rem + 1.2vw, 2rem);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(68, 228, 255, 0.3);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow:
+        0 0 0 1px rgba(85, 136, 255, 0.08) inset,
+        0 18px 35px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: -80%;
+      left: -100%;
+      width: 65%;
+      height: 240%;
+      transform: rotate(14deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      pointer-events: none;
+      animation: panelShine 7s ease-in-out infinite;
+    }
+
+    @keyframes panelShine {
+      0%, 100% { left: -110%; }
+      55% { left: 155%; }
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .attack-panel {
+      grid-column: span 12;
+    }
+
+    .status-panel {
+      grid-column: span 4;
+    }
+
+    .logs-panel {
+      grid-column: span 8;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #212a46, #182038);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 600;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(68, 228, 255, 0.25) inset, 0 10px 18px rgba(68, 228, 255, 0.16);
+    }
+
+    .attack-btn {
+      background: linear-gradient(180deg, #97233f, #6f1430);
+      border: 1px solid #d24a68;
+      box-shadow: 0 8px 16px rgba(179, 38, 63, 0.32);
+    }
+
+    .attack-btn:hover {
+      transform: translateY(-2px);
+      border-color: #ff7d97;
+      box-shadow: 0 10px 20px rgba(255, 93, 115, 0.42);
+    }
+
+    .logs {
+      margin: 0;
+      padding: 10px;
+      list-style: none;
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.95), rgba(10, 16, 31, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 220px;
+      max-height: 340px;
+      overflow: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      box-shadow: 0 0 0 1px rgba(68, 228, 255, 0.06) inset;
+    }
+
+    .logs::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .logs::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #2f4fa8, #2f8896);
+      border-radius: 6px;
+    }
+
+    .log-item {
+      padding: 8px 6px;
+      border-bottom: 1px dashed #2e3650;
+      color: var(--muted);
+    }
+
+    .fade-in {
+      animation: logFadeIn 0.35s ease-out;
+    }
+
+    @keyframes logFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .log-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+    }
+
+    .log-type {
+      color: #ff8fa1;
+      font-weight: 700;
+    }
+
+    .log-time {
+      color: #8bb8ff;
+    }
+
+    .log-desc {
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .log-item:last-child {
+      border-bottom: 0;
+    }
+
+    .status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--ok);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+      animation: statusPulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+    }
+
+    .status-panel.attack-state {
+      border-color: rgba(255, 77, 121, 0.7);
+      box-shadow: 0 0 0 1px rgba(255, 77, 121, 0.2) inset, 0 0 26px rgba(255, 77, 121, 0.15);
+    }
+
+    .status-text {
+      font-weight: 600;
+    }
+
+    .sub {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .status-panel,
+      .logs-panel {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Cryptex AI Security Dashboard</h1>
+
+    <section class="grid">
+      <article class="card attack-panel">
+        <h2>1. Attack Simulation Panel</h2>
+        <div class="btn-row">
+          <button id="btn-tamper" class="attack-btn" type="button">🧪 Simulate Message Tampering</button>
+          <button id="btn-replay" class="attack-btn" type="button">🔁 Simulate Replay Attack</button>
+          <button id="btn-fake-user" class="attack-btn" type="button">👤 Simulate Fake User Injection</button>
+          <button id="btn-bruteforce" class="attack-btn" type="button">🔓 Simulate Brute Force Login</button>
+          <button type="button" onclick="clearLogs()">Clear Logs</button>
+        </div>
+      </article>
+
+      <article class="card logs-panel">
+        <h2>Live Attack Logs</h2>
+        <ul id="logs" class="logs" aria-live="polite">
+          <li class="log-item">
+            <div class="log-meta">
+              <span class="log-type">System Init</span>
+              <span class="log-time">--:--:--</span>
+            </div>
+            <div class="log-desc">Monitoring engine started.</div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card status-panel">
+        <h2>System Status</h2>
+        <div class="status-wrap">
+          <span id="statusDot" class="dot" aria-hidden="true"></span>
+          <span id="statusText" class="status-text">🟢 Secure</span>
+        </div>
+        <p class="sub" id="statusDetail">No active attack patterns detected.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js" crossorigin="anonymous"></script>
+  <script>
+    const logsEl = document.getElementById('logs');
+    const statusPanel = document.querySelector('.status-panel');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const statusDetail = document.getElementById('statusDetail');
+    const btnTamper = document.getElementById('btn-tamper');
+    const btnReplay = document.getElementById('btn-replay');
+    const btnFakeUser = document.getElementById('btn-fake-user');
+    const btnBruteforce = document.getElementById('btn-bruteforce');
+    const socket = io();
+
+    socket.on('connect', () => {
+      console.log('Connected to security dashboard');
+      pushLog('Socket', 'Connected to security dashboard server.');
+    });
+
+    socket.on('attack_event', (data) => {
+      const type = data?.event || 'Unknown Attack';
+      const timestamp = data?.timestamp
+        ? new Date(data.timestamp).toLocaleTimeString()
+        : now();
+      const attacker = data?.attacker_id || 'unknown_attacker';
+      pushLog(type, `Event received from ${attacker}.`, timestamp);
+      setStatus('under_attack', `Live threat detected: ${type}`);
+    });
+
+    function now() {
+      return new Date().toLocaleTimeString();
+    }
+
+    function pushLog(attackType, description, customTimestamp) {
+      const ts = customTimestamp || now();
+      const li = document.createElement('li');
+      li.className = 'log-item fade-in';
+      li.innerHTML = `
+        <div class="log-meta">
+          <span class="log-type">${attackType}</span>
+          <span class="log-time">${ts}</span>
+        </div>
+        <div class="log-desc">${description}</div>
+      `;
+      logsEl.appendChild(li);
+      logsEl.scrollTop = logsEl.scrollHeight;
+    }
+
+    function setStatus(level, detail) {
+      if (level === 'under_attack' || level === 'alert') {
+        statusPanel.classList.add('attack-state');
+        statusDot.style.background = '#ff5d73';
+        statusDot.style.boxShadow = '0 0 10px rgba(255, 93, 115, 0.6)';
+        statusText.textContent = '🔴 Under Attack';
+      } else if (level === 'warning') {
+        statusPanel.classList.add('attack-state');
+        statusDot.style.background = '#ffb84d';
+        statusDot.style.boxShadow = '0 0 10px rgba(255, 184, 77, 0.6)';
+        statusText.textContent = '🔴 Under Attack';
+      } else {
+        statusPanel.classList.remove('attack-state');
+        statusDot.style.background = '#2dd4bf';
+        statusDot.style.boxShadow = '0 0 10px rgba(45, 212, 191, 0.6)';
+        statusText.textContent = '🟢 Secure';
+      }
+      statusDetail.textContent = detail;
+    }
+
+    function emitSimulationEvent(eventName) {
+      socket.emit(eventName, {
+        attacker_id: 'demo_attacker',
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    function simulate(type) {
+      pushLog(type, 'Attack signature detected.');
+
+      if (type === 'Brute Force' || type === 'SQL Injection') {
+        setStatus('warning', `${type} pattern blocked by AI rule-set.`);
+      } else {
+        setStatus('alert', `${type} in progress. Mitigation activated.`);
+      }
+
+      setTimeout(() => {
+        pushLog(type, 'Mitigated successfully.');
+        setStatus('secure', 'Threat neutralized. Monitoring resumed.');
+      }, 1800);
+    }
+
+    function clearLogs() {
+      logsEl.innerHTML = `
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-type">System</span>
+            <span class="log-time">${now()}</span>
+          </div>
+          <div class="log-desc">Logs cleared.</div>
+        </li>
+      `;
+      setStatus('secure', 'No active attack patterns detected.');
+    }
+
+    btnTamper.addEventListener('click', () => {
+      simulate('Message Tampering');
+      emitSimulationEvent('simulate_tamper');
+    });
+
+    btnReplay.addEventListener('click', () => {
+      simulate('Replay Attack');
+      emitSimulationEvent('simulate_replay');
+    });
+
+    btnFakeUser.addEventListener('click', () => {
+      simulate('Fake User Injection');
+      emitSimulationEvent('simulate_fake_user');
+    });
+
+    btnBruteforce.addEventListener('click', () => {
+      simulate('Brute Force Login');
+      emitSimulationEvent('simulate_bruteforce');
+    });
+  </script>
+</body>
+</html>
+

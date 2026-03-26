@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptex AI - Autonomous Security Intelligence System{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Landing page atmospheric enhancements */
+body {
+  color: #ffffff !important;
+}
+
+.container {
+    background: transparent !important;
+}
+
+.hero .page-header {
+  max-width: 960px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.feature-label {
+  color: #8bd7ff;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+
+  <!-- HERO SECTION -->
+  <section class="hero" style="position:relative; overflow:hidden;">
+    
+    <canvas id="heroCanvas" 
+            style="position:absolute; inset:0; opacity:0.25; z-index:0;"></canvas>
+
+    <div style="position:relative; z-index:1;" class="text-center">
+
+      <div class="page-header">
+        <p class="badge">Autonomous Cyber Defense for Real-Time Systems</p>
+
+        <h1>
+            Cryptex AI: Autonomous <br>
+          <span style="
+              background: linear-gradient(45deg, #00c6ff, #0072ff);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;">
+              Security Intelligence
+          </span>
+        </h1>
+
+        <p class="mt-2" style="max-width:800px; margin:auto; opacity:0.85;">
+          Cryptex AI detects cyber threats in real time, decides mitigation actions,
+          responds automatically, and learns from every incident with explainable AI.
+        </p>
+
+        <div class="hero-actions">
+          <a href="{{ url_for('demo_page') }}" class="btn btn-primary">Launch Demo</a>
+          <a href="{{ url_for('security_dashboard_page') }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Open Security Dashboard</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="mt-4">
+
+    <div class="card-container">
+
+      <div class="card slide-in">
+        <p class="feature-label">Detection Layer</p>
+        <h3><i class="fas fa-brain"></i> AI Threat Detection</h3>
+        <p>
+          Detects anomalies from message patterns, frequency spikes,
+          and integrity failures in real time.
+        </p>
+      </div>
+
+      <div class="card slide-in">
+        <p class="feature-label">Response Layer</p>
+        <h3><i class="fas fa-bolt"></i> Autonomous Response</h3>
+        <p>
+          Executes zero-touch actions like blocking attackers,
+          resetting sessions, and re-securing communication channels.
+        </p>
+      </div>
+
+      <div class="card slide-in">
+        <p class="feature-label">Visibility Layer</p>
+        <h3><i class="fas fa-chart-line"></i> Live Security Visibility</h3>
+        <p>
+          Shows threats, AI decisions, confidence score,
+          and mitigation status in a real-time dashboard.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+  <section class="panel mt-4 text-center">
+
+    <h2><i class="fas fa-crosshairs"></i> Core Intelligence Loop</h2>
+
+    <p class="mt-2" style="max-width:800px; margin:auto; opacity:0.85;">
+      Cryptex AI runs a closed-loop autonomous workflow:
+      Observe, Understand, Decide, Act, and Evolve.
+    </p>
+
+    <div class="card-container mt-3">
+
+      <div class="card">
+        <h3>Observe</h3>
+        <p>Continuously monitors chat traffic, session integrity, and attack indicators.</p>
+      </div>
+
+      <div class="card">
+        <h3>Understand</h3>
+        <p>Classifies threat type, severity level, and confidence score.</p>
+      </div>
+
+      <div class="card">
+        <h3>Decide & Act</h3>
+        <p>Selects and executes mitigation actions automatically without human intervention.</p>
+      </div>
+
+      <div class="card">
+        <h3>Evolve</h3>
+        <p>Learns from incident outcomes to improve future detection and response.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- WHY CRYPTEX AI -->
+  <section class="panel mt-4 text-center">
+
+    <h2><i class="fas fa-rocket"></i> Why Cryptex AI?</h2>
+
+    <p class="mt-2" style="max-width:800px; margin:auto; opacity:0.85;">
+      Most security tools are reactive, manual, and opaque. Cryptex AI is proactive,
+      autonomous, and explainable, enabling self-healing behavior and faster response.
+    </p>
+
+    <div class="card-container mt-3">
+
+      <div class="card">✅ Real-time threat detection and classification</div>
+      <div class="card">✅ Autonomous zero-touch response actions</div>
+      <div class="card">✅ Explainable AI decisions for transparency</div>
+      <div class="card">✅ Adaptive learning from every incident</div>
+
+    </div>
+  </section>
+
+
+  <!-- HOW TO USE -->
+  <section class="panel mt-4 text-center">
+
+    <h2><i class="fas fa-film"></i> Hackathon Demo Flow</h2>
+
+    <p class="mt-2" style="max-width:800px; margin:auto; opacity:0.85;">
+      Run this sequence for the winning demo moment:
+    </p>
+
+    <div class="card-container mt-3">
+
+      <div class="card">
+        <h3>Step 1: Start Normal Chat</h3>
+        <p>Begin with regular user messaging and baseline metrics.</p>
+      </div>
+
+      <div class="card">
+        <h3>Step 2: Simulate Attack</h3>
+        <p>Trigger tampering or replay behavior from the dashboard controls.</p>
+      </div>
+
+      <div class="card">
+        <h3>Step 3: AI Detection & Action</h3>
+        <p>Observe classification, confidence, and autonomous mitigation in seconds.</p>
+      </div>
+
+      <div class="card">
+        <h3>Step 4: Recovery & Learning</h3>
+        <p>System verifies recovery and updates adaptive security behavior.</p>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = [];
+  const particleCount = 50;
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.radius = Math.random() * 2 + 1;
+      this.opacity = Math.random() * 0.5 + 0.2;
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 198, 255, ${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+
+    particles.forEach((p1, i) => {
+      particles.slice(i + 1).forEach(p2 => {
+        const dx = p1.x - p2.x;
+        const dy = p1.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(0, 198, 255, ${0.15 * (1 - dist / 120)})`;
+          ctx.stroke();
+        }
+      });
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
+</script>
+{% endblock %}
+

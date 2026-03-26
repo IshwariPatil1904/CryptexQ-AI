@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptex AI - Encryption & Decryption Walkthrough{% endblock %}
+
+{% block extra_css %}
+<style>
+.step-pill-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.step-pill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+.step-pill.active {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.18);
+  color: var(--text-primary);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.value-box {
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 64px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  word-break: break-all;
+  font-family: Consolas, Monaco, monospace;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 8px;
+  margin-right: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 208, 138, 0.45);
+  background: rgba(19, 208, 138, 0.14);
+  color: #9ff4d2;
+  font-size: 12px;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.field-label {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.status-line {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #9ff4d2;
+}
+
+.warn-line {
+  margin-top: 10px;
+  color: #ffd999;
+  font-size: 13px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <section class="hero fade-in">
+    <h1>Encryption & Decryption Walkthrough 🔐</h1>
+    <p>
+      A single-page interactive demo that shows the full cryptographic flow: key generation, key exchange,
+      message encryption, and message decryption in the same Cryptex AI theme.
+    </p>
+    <div class="step-pill-row">
+      <div class="step-pill" id="pill-1">1. Key Generation</div>
+      <div class="step-pill" id="pill-2">2. Key Exchange</div>
+      <div class="step-pill" id="pill-3">3. Message Encryption</div>
+      <div class="step-pill" id="pill-4">4. Message Decryption</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Step 1 - Key Generation 🧩</h2>
+    <p>Create ECDH key pairs for Alice and Bob. These keys are generated in your browser for demo purposes.</p>
+    <div class="action-row">
+      <button class="btn" id="btn-generate">Generate Keys</button>
+      <button class="btn btn-secondary" id="btn-reset">Reset Flow</button>
+    </div>
+
+    <div class="demo-grid mt-2">
+      <div class="card">
+        <h3>Alice Public Key</h3>
+        <div class="value-box" id="alice-pub">Not generated yet</div>
+        <span class="tag" id="alice-tag">waiting</span>
+      </div>
+      <div class="card">
+        <h3>Bob Public Key</h3>
+        <div class="value-box" id="bob-pub">Not generated yet</div>
+        <span class="tag" id="bob-tag">waiting</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Step 2 - Key Exchange 🤝</h2>
+    <p>
+      Simulate a secure key exchange with ECDH. Both sides derive the same shared secret, then derive an AES-256 key.
+    </p>
+    <div class="action-row">
+      <button class="btn" id="btn-exchange" disabled>Run Key Exchange</button>
+    </div>
+
+    <div class="demo-grid mt-2">
+      <div class="card">
+        <h3>Shared Secret (fingerprint)</h3>
+        <div class="value-box" id="shared-secret">Run key exchange to compute shared secret</div>
+      </div>
+      <div class="card">
+        <h3>Derived AES-256 Key (fingerprint)</h3>
+        <div class="value-box" id="aes-key">AES key not derived yet</div>
+      </div>
+    </div>
+    <div class="status-line" id="exchange-status">Status: waiting for key generation</div>
+  </section>
+
+  <section class="panel">
+    <h2>Step 3 - Message Encryption 🛡️</h2>
+    <p>Type a plaintext message and encrypt it using AES-GCM.</p>
+
+    <label class="field-label" for="plain-input">Plaintext Message</label>
+    <input id="plain-input" type="text" placeholder="Example: Cryptex AI protects this message" />
+
+    <div class="action-row">
+      <button class="btn" id="btn-encrypt" disabled>Encrypt Message</button>
+    </div>
+
+    <div class="demo-grid mt-2">
+      <div class="card">
+        <h3>Initialization Vector (IV)</h3>
+        <div class="value-box" id="iv-box">IV will appear here</div>
+      </div>
+      <div class="card">
+        <h3>Ciphertext</h3>
+        <div class="value-box" id="cipher-box">Ciphertext will appear here</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Step 4 - Message Decryption 🔓</h2>
+    <p>Decrypt the ciphertext with the same AES session key to recover original plaintext.</p>
+
+    <div class="action-row">
+      <button class="btn" id="btn-decrypt" disabled>Decrypt Message</button>
+    </div>
+
+    <div class="card mt-2">
+      <h3>Decrypted Message</h3>
+      <div class="value-box" id="decrypted-box">Decrypted plaintext will appear here</div>
+      <div class="status-line" id="decrypt-status">Status: waiting for encrypted message</div>
+      <div class="warn-line">Note: this is an educational walkthrough view, not a production key display screen.</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+
+  const ui = {
+    pill1: document.getElementById('pill-1'),
+    pill2: document.getElementById('pill-2'),
+    pill3: document.getElementById('pill-3'),
+    pill4: document.getElementById('pill-4'),
+    btnGenerate: document.getElementById('btn-generate'),
+    btnReset: document.getElementById('btn-reset'),
+    btnExchange: document.getElementById('btn-exchange'),
+    btnEncrypt: document.getElementById('btn-encrypt'),
+    btnDecrypt: document.getElementById('btn-decrypt'),
+    alicePub: document.getElementById('alice-pub'),
+    bobPub: document.getElementById('bob-pub'),
+    aliceTag: document.getElementById('alice-tag'),
+    bobTag: document.getElementById('bob-tag'),
+    sharedSecret: document.getElementById('shared-secret'),
+    aesKey: document.getElementById('aes-key'),
+    exchangeStatus: document.getElementById('exchange-status'),
+    plainInput: document.getElementById('plain-input'),
+    ivBox: document.getElementById('iv-box'),
+    cipherBox: document.getElementById('cipher-box'),
+    decryptedBox: document.getElementById('decrypted-box'),
+    decryptStatus: document.getElementById('decrypt-status')
+  };
+
+  const state = {
+    aliceKeys: null,
+    bobKeys: null,
+    aesKey: null,
+    iv: null,
+    cipherBytes: null
+  };
+
+  function setActiveStep(step) {
+    [ui.pill1, ui.pill2, ui.pill3, ui.pill4].forEach((pill, idx) => {
+      pill.classList.toggle('active', idx + 1 <= step);
+    });
+  }
+
+  function bytesToBase64(bytes) {
+    const chunk = 0x8000;
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  async function exportPublicKey(key) {
+    const raw = await crypto.subtle.exportKey('raw', key);
+    return new Uint8Array(raw);
+  }
+
+  async function deriveAesFromSharedBits(privateKey, publicKey) {
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'ECDH', public: publicKey },
+      privateKey,
+      256
+    );
+    const sharedBytes = new Uint8Array(bits);
+    const digest = await crypto.subtle.digest('SHA-256', sharedBytes);
+    const aesRaw = new Uint8Array(digest);
+    const aesKey = await crypto.subtle.importKey(
+      'raw',
+      aesRaw,
+      { name: 'AES-GCM', length: 256 },
+      true,
+      ['encrypt', 'decrypt']
+    );
+    return { sharedBytes, aesRaw, aesKey };
+  }
+
+  function resetOutput() {
+    ui.alicePub.textContent = 'Not generated yet';
+    ui.bobPub.textContent = 'Not generated yet';
+    ui.aliceTag.textContent = 'waiting';
+    ui.bobTag.textContent = 'waiting';
+    ui.sharedSecret.textContent = 'Run key exchange to compute shared secret';
+    ui.aesKey.textContent = 'AES key not derived yet';
+    ui.exchangeStatus.textContent = 'Status: waiting for key generation';
+    ui.ivBox.textContent = 'IV will appear here';
+    ui.cipherBox.textContent = 'Ciphertext will appear here';
+    ui.decryptedBox.textContent = 'Decrypted plaintext will appear here';
+    ui.decryptStatus.textContent = 'Status: waiting for encrypted message';
+  }
+
+  function resetState() {
+    state.aliceKeys = null;
+    state.bobKeys = null;
+    state.aesKey = null;
+    state.iv = null;
+    state.cipherBytes = null;
+
+    ui.btnExchange.disabled = true;
+    ui.btnEncrypt.disabled = true;
+    ui.btnDecrypt.disabled = true;
+    setActiveStep(0);
+    resetOutput();
+  }
+
+  ui.btnGenerate.addEventListener('click', async () => {
+    try {
+      resetState();
+      state.aliceKeys = await crypto.subtle.generateKey(
+        { name: 'ECDH', namedCurve: 'P-256' },
+        true,
+        ['deriveBits']
+      );
+      state.bobKeys = await crypto.subtle.generateKey(
+        { name: 'ECDH', namedCurve: 'P-256' },
+        true,
+        ['deriveBits']
+      );
+
+      const alicePub = await exportPublicKey(state.aliceKeys.publicKey);
+      const bobPub = await exportPublicKey(state.bobKeys.publicKey);
+
+      ui.alicePub.textContent = bytesToBase64(alicePub);
+      ui.bobPub.textContent = bytesToBase64(bobPub);
+      ui.aliceTag.textContent = 'generated';
+      ui.bobTag.textContent = 'generated';
+      ui.exchangeStatus.textContent = 'Status: keys generated. Ready for exchange.';
+
+      ui.btnExchange.disabled = false;
+      setActiveStep(1);
+    } catch (err) {
+      ui.exchangeStatus.textContent = 'Error generating keys: ' + err.message;
+    }
+  });
+
+  ui.btnExchange.addEventListener('click', async () => {
+    try {
+      const aliceSide = await deriveAesFromSharedBits(
+        state.aliceKeys.privateKey,
+        state.bobKeys.publicKey
+      );
+      const bobSide = await deriveAesFromSharedBits(
+        state.bobKeys.privateKey,
+        state.aliceKeys.publicKey
+      );
+
+      const sharedA = bytesToBase64(aliceSide.sharedBytes);
+      const sharedB = bytesToBase64(bobSide.sharedBytes);
+
+      if (sharedA !== sharedB) {
+        ui.exchangeStatus.textContent = 'Status: key exchange mismatch. Retry generation.';
+        return;
+      }
+
+      state.aesKey = aliceSide.aesKey;
+      ui.sharedSecret.textContent = sharedA;
+      ui.aesKey.textContent = bytesToBase64(aliceSide.aesRaw);
+      ui.exchangeStatus.textContent = 'Status: shared secret matched. AES-256 session key ready.';
+
+      ui.btnEncrypt.disabled = false;
+      setActiveStep(2);
+    } catch (err) {
+      ui.exchangeStatus.textContent = 'Error during exchange: ' + err.message;
+    }
+  });
+
+  ui.btnEncrypt.addEventListener('click', async () => {
+    const text = ui.plainInput.value.trim();
+    if (!text) {
+      ui.cipherBox.textContent = 'Please enter plaintext first.';
+      return;
+    }
+
+    try {
+      state.iv = crypto.getRandomValues(new Uint8Array(12));
+      const cipher = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: state.iv },
+        state.aesKey,
+        encoder.encode(text)
+      );
+
+      state.cipherBytes = new Uint8Array(cipher);
+      ui.ivBox.textContent = bytesToBase64(state.iv);
+      ui.cipherBox.textContent = bytesToBase64(state.cipherBytes);
+      ui.decryptStatus.textContent = 'Status: ciphertext ready. You can decrypt now.';
+
+      ui.btnDecrypt.disabled = false;
+      setActiveStep(3);
+    } catch (err) {
+      ui.cipherBox.textContent = 'Encryption error: ' + err.message;
+    }
+  });
+
+  ui.btnDecrypt.addEventListener('click', async () => {
+    try {
+      const plainBuffer = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: state.iv },
+        state.aesKey,
+        state.cipherBytes
+      );
+      const message = decoder.decode(plainBuffer);
+      ui.decryptedBox.textContent = message;
+      ui.decryptStatus.textContent = 'Status: decryption successful. Plaintext restored.';
+      setActiveStep(4);
+    } catch (err) {
+      ui.decryptedBox.textContent = 'Decryption failed: ' + err.message;
+      ui.decryptStatus.textContent = 'Status: decryption failed.';
+    }
+  });
+
+  ui.btnReset.addEventListener('click', resetState);
+
+  resetState();
+})();
+</script>
+{% endblock %}

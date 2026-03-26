@@ -1,0 +1,198 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Cryptex AI - FAQ{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Page-specific styles for FAQ page */
+.faq-hero{
+  margin-top: 3.5rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.faq-hero h1{
+  font-size: 2.8rem;
+  background: linear-gradient(90deg, #3B82F6, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.faq-panel{
+  margin-top: 3rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.faq-item{
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.faq-question{
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 1.2rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s;
+}
+
+.faq-question:hover{
+  color: var(--accent-cyan);
+}
+
+.faq-question::after{
+  content: "+";
+  font-size: 1.6rem;
+  color: var(--accent-blue);
+  transition: transform 0.3s;
+}
+
+.faq-question.active::after{
+  content: "-";
+  transform: rotate(180deg);
+}
+
+.faq-answer{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.faq-answer.open{
+  max-height: 300px;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(59, 130, 246, 0.05);
+  border-radius: 8px;
+}
+
+footer{
+  margin-top: 4rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 2rem 0;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <section class="faq-hero fade-in">
+    <h1>Frequently Asked Questions</h1>
+  </section>
+
+  <section class="faq-panel fade-in">
+    <div class="faq-item">
+      <button class="faq-question">What is Cryptex AI?</button>
+      <div class="faq-answer">Cryptex AI is an autonomous security intelligence system that detects threats in real time, decides mitigation actions, and responds automatically without manual intervention.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What problem does this solve?</button>
+      <div class="faq-answer">Traditional security is often reactive, manual, and invisible. Cryptex AI addresses message tampering, replay attacks, unauthorized access, and slow response with autonomous real-time defense.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">How does the AI engine make decisions?</button>
+      <div class="faq-answer">The AI analyzes message patterns, frequency anomalies, and integrity failures. It outputs threat type, severity, action recommendation, and confidence score for explainable decisions.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What makes Cryptex AI autonomous?</button>
+      <div class="faq-answer">It performs detection, decision-making, and action execution automatically. Typical actions include blocking attackers, resetting sessions, and re-encrypting communication paths.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What does the dashboard show in real time?</button>
+      <div class="faq-answer">Threat alerts, attack type, AI decisions, actions taken, and confidence scores. This visibility helps teams see security events as they happen.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What is the core system loop?</button>
+      <div class="faq-answer">Observe -> Understand -> Decide -> Act -> Evolve. The final stage feeds learning back into future detection and response.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">How does the hackathon demo flow work?</button>
+      <div class="faq-answer">Start normal chat, simulate an attack, watch anomaly detection, review AI explanation, and observe automatic blocking with instant dashboard updates.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What is the impact of Cryptex AI?</button>
+      <div class="faq-answer">It enables self-healing systems, reduces manual monitoring effort, improves uptime and response speed, and lowers operational security cost.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Is this solution feasible and scalable?</button>
+      <div class="faq-answer">Yes. It is built on Flask, Socket.IO, and event-driven processing, supports real-time multi-user workflows, and uses open-source tools for cost-effective scaling.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What makes this project innovative?</button>
+      <div class="faq-answer">It combines AI, security, real-time systems, explainable decisions, live attack simulation, and adaptive learning in a fully autonomous architecture.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What are the current challenges and mitigations?</button>
+      <div class="faq-answer">Attack accuracy is improved using controlled simulation, AI errors are reduced with hybrid detection logic, and high load is handled through async Socket.IO scaling.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What is the future scope?</button>
+      <div class="faq-answer">Planned extensions include AWS and Kubernetes integration, advanced deep learning models, multi-system security monitoring, and enterprise deployment pipelines.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Why do judges value the dashboard?</button>
+      <div class="faq-answer">Because it makes security visible. They can watch threat detection, AI reasoning, and autonomous response happen live during the demo.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What is the primary objective summary?</button>
+      <div class="faq-answer">Build an autonomous AI-driven security platform that detects threats, decides intelligently, responds instantly, and continuously improves from each incident.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">How can I run the winning demo moment?</button>
+      <div class="faq-answer">Open the chat and security dashboard, trigger Simulate Attack, then present the full autonomous cycle: detection, explanation, mitigation, and recovery update.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>(c) 2026 Cryptex AI - Autonomous Security Intelligence System</p>
+  </footer>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// FAQ toggle logic
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const answer = btn.nextElementSibling;
+    answer.classList.toggle('open');
+    btn.classList.toggle('active');
+  });
+});
+</script>
+{% endblock %}
+
